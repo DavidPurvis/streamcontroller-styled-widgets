@@ -16,6 +16,13 @@ YELLOW = (255, 204, 70, 255)
 RED = (230, 75, 75, 255)
 CYAN = (95, 210, 225, 255)
 
+CARD_INSET = 5
+CARD_RADIUS = 12
+KEY_CENTER_X = 50
+DIAL_CENTER_X = 100
+PRIMARY_Y = 40
+SECONDARY_Y = 69
+
 
 def dimensions(is_dial: bool) -> tuple[int, int]:
     return (200, 100) if is_dial else (100, 100)
@@ -30,12 +37,22 @@ def font(size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
     return ImageFont.load_default()
 
 
-def canvas(is_dial: bool, border: tuple[int, int, int, int] = BORDER) -> tuple[Image.Image, ImageDraw.ImageDraw]:
+def canvas(
+    is_dial: bool, border: tuple[int, int, int, int] = BORDER
+) -> tuple[Image.Image, ImageDraw.ImageDraw]:
     image = Image.new("RGBA", dimensions(is_dial), BACKGROUND)
     draw = ImageDraw.Draw(image)
     width, height = image.size
     draw.rounded_rectangle(
-        (5, 5, width - 6, height - 6), radius=12, outline=border, width=3
+        (
+            CARD_INSET,
+            CARD_INSET,
+            width - CARD_INSET - 1,
+            height - CARD_INSET - 1,
+        ),
+        radius=CARD_RADIUS,
+        outline=border,
+        width=3,
     )
     return image, draw
 
@@ -46,14 +63,14 @@ def status_card(state: str, message: str, is_dial: bool) -> Image.Image:
     image, draw = canvas(is_dial, colors.get(state, MUTED))
     width, _ = image.size
     draw.text(
-        (width // 2, 40),
+        (width // 2, PRIMARY_Y),
         labels.get(state, "ERR"),
         font=font(25 if is_dial else 22),
         fill=PRIMARY,
         anchor="mm",
     )
     draw.text(
-        (width // 2, 70),
+        (width // 2, SECONDARY_Y),
         message[:25 if is_dial else 14],
         font=font(11 if is_dial else 9),
         fill=MUTED,
@@ -146,39 +163,87 @@ def weather_image(
     is_dial: bool,
 ) -> Image.Image:
     image, draw = canvas(is_dial, BLUE if is_day else CYAN)
-    width, _ = image.size
     if is_dial:
-        draw_weather_glyph(draw, kind, is_day, (48, 44), 0.75)
-        draw.text((105, 38), f"{round(temperature)}°{unit}", font=font(27), fill=PRIMARY, anchor="mm")
-        draw.text((105, 70), f"H {round(high)}°  L {round(low)}°", font=font(12), fill=MUTED, anchor="mm")
+        text_x = 132
+        draw_weather_glyph(draw, kind, is_day, (48, 42), 0.72)
+        draw.text(
+            (text_x, 37),
+            f"{round(temperature)}°{unit}",
+            font=font(27),
+            fill=PRIMARY,
+            anchor="mm",
+        )
+        draw.text(
+            (text_x, SECONDARY_Y),
+            f"H {round(high)}°  L {round(low)}°",
+            font=font(12),
+            fill=MUTED,
+            anchor="mm",
+        )
     else:
-        draw_weather_glyph(draw, kind, is_day, (50, 37), 0.62)
-        draw.text((50, 72), f"{round(temperature)}°{unit}", font=font(18), fill=PRIMARY, anchor="mm")
-        draw.text((50, 88), f"{round(high)}° / {round(low)}°", font=font(9), fill=MUTED, anchor="mm")
+        draw_weather_glyph(draw, kind, is_day, (KEY_CENTER_X, 32), 0.58)
+        draw.text(
+            (KEY_CENTER_X, 67),
+            f"{round(temperature)}°{unit}",
+            font=font(18),
+            fill=PRIMARY,
+            anchor="mm",
+        )
+        draw.text(
+            (KEY_CENTER_X, 85),
+            f"{round(high)}° / {round(low)}°",
+            font=font(9),
+            fill=MUTED,
+            anchor="mm",
+        )
     return image
 
 
 def clock_image(time_text: str, period: str, is_dial: bool) -> Image.Image:
     image, draw = canvas(is_dial, CYAN)
-    width, _ = image.size
-    size = 34 if is_dial and len(time_text) <= 5 else 26 if is_dial else 24 if len(time_text) <= 5 else 17
-    y = 48 if not period else 42
-    draw.text((width // 2, y), time_text, font=font(size), fill=PRIMARY, anchor="mm")
+    center_x = DIAL_CENTER_X if is_dial else KEY_CENTER_X
+    size = (
+        34
+        if is_dial and len(time_text) <= 5
+        else 26
+        if is_dial
+        else 24
+        if len(time_text) <= 5
+        else 17
+    )
+    y = 49 if not period else PRIMARY_Y
+    draw.text(
+        (center_x, y), time_text, font=font(size), fill=PRIMARY, anchor="mm"
+    )
     if period:
-        draw.text((width // 2, 72), period, font=font(11), fill=MUTED, anchor="mm")
+        draw.text(
+            (center_x, SECONDARY_Y),
+            period,
+            font=font(11),
+            fill=MUTED,
+            anchor="mm",
+        )
     return image
 
 
 def date_image(lines: Sequence[str], is_dial: bool) -> Image.Image:
     image, draw = canvas(is_dial, YELLOW)
-    width, _ = image.size
+    center_x = DIAL_CENTER_X if is_dial else KEY_CENTER_X
     clean = [line for line in lines if line][:3] or ["—"]
-    size = 22 if is_dial and len(clean) == 1 else 17 if is_dial else 16 if len(clean) <= 2 else 13
-    spacing = 25 if is_dial else 21
+    size = (
+        22
+        if is_dial and len(clean) == 1
+        else 17
+        if is_dial
+        else 16
+        if len(clean) <= 2
+        else 13
+    )
+    spacing = 24 if is_dial else 22
     start = 50 - spacing * (len(clean) - 1) / 2
     for index, line in enumerate(clean):
         draw.text(
-            (width // 2, start + index * spacing),
+            (center_x, start + index * spacing),
             line[:28 if is_dial else 13],
             font=font(size),
             fill=PRIMARY if index == 0 else MUTED,

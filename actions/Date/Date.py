@@ -34,6 +34,10 @@ class Date(ActionBase):
     def on_tick(self) -> None:
         self.show()
 
+    def on_key_down(self) -> None:
+        self._last_render_state = None
+        self.show()
+
     def show(self, moment: datetime | None = None) -> None:
         date_format = str(self.get_settings().get("format", DEFAULT_FORMAT))
         try:

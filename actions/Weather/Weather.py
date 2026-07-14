@@ -54,6 +54,7 @@ class Weather(ActionBase):
             self._request_refresh()
 
     def on_key_down(self) -> None:
+        self._last_render_state = None
         self._request_refresh()
 
     def on_remove(self) -> None:

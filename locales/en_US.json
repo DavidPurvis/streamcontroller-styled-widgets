@@ -1,0 +1,6 @@
+{
+  "plugin.name": "Styled Widgets",
+  "actions.weather.name": "Styled Weather",
+  "actions.digital-clock.name": "Styled Digital Clock",
+  "actions.date.name": "Styled Date"
+}

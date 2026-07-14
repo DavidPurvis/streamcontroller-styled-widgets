@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="64" fill="#090c12"/>
+  <rect x="14" y="14" width="484" height="484" rx="52" fill="none" stroke="#dae1ec" stroke-width="14"/>
+  <text x="256" y="145" fill="#5fd2e1" font-family="DejaVu Sans" font-size="92" font-weight="bold" text-anchor="middle">17:04</text>
+  <circle cx="137" cy="275" r="50" fill="#ffcc46"/>
+  <g stroke="#ffcc46" stroke-width="12" stroke-linecap="round">
+    <path d="M137 195v-19M137 374v-19M57 275H38M236 275h-19M80 218l-14-14M208 346l-14-14M80 332l-14 14M208 204l-14 14"/>
+  </g>
+  <path d="M74 357c0-30 24-54 54-54 8-39 43-69 85-69 46 0 84 36 87 82 31 2 56 28 56 59H74c-23 0-42-18-42-41s19-42 42-42" fill="#ebeff7"/>
+  <path d="M143 385l-14 27a17 17 0 1 0 29 0z" fill="#4ba5ff"/>
+  <rect x="318" y="231" width="128" height="154" rx="20" fill="#ebeff7"/>
+  <path d="M318 251a20 20 0 0 1 20-20h88a20 20 0 0 1 20 20v38H318z" fill="#5fd2e1"/>
+  <text x="382" y="275" fill="#090c12" font-family="DejaVu Sans" font-size="27" font-weight="bold" text-anchor="middle">JUL</text>
+  <text x="382" y="358" fill="#090c12" font-family="DejaVu Sans" font-size="70" font-weight="bold" text-anchor="middle">13</text>
+</svg>

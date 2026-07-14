@@ -1,0 +1,20 @@
+{
+  "version": "1.0.0",
+  "thumbnail": "assets/thumbnail.svg",
+  "id": "com_davidp_StyledWidgets",
+  "name": "Styled Widgets",
+  "descriptions": {
+    "en_US": "High-contrast weather, clock, and date widgets for keys and dials."
+  },
+  "short-descriptions": {
+    "en_US": "Styled weather and time widgets"
+  },
+  "tags": [
+    "Utilities",
+    "Weather"
+  ],
+  "minimum-app-version": "1.5.0-beta.14",
+  "app-version": "1.5.0-beta.14",
+  "description": "High-contrast weather, clock, and date widgets for keys and dials.",
+  "short-description": "Styled weather and time widgets"
+}
